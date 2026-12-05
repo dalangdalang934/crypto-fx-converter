@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>crypto-fx-converter — Crypto-to-Fiat, USDT P2P Spread &amp; Network Fee Math</title>
+  <meta name="description" content="Zero-dependency Python, Go, and JavaScript library for BTC/ETH/USDT multi-fiat conversion (USD, EUR, GBP, CNY), OTC P2P FX spread bps, and stablecoin network withdrawal fees.">
+  <link rel="canonical" href="https://dalangdalang934.github.io/crypto-fx-converter/">
+  <style>
+    :root { --bg: #faf7f1; --ink: #002147; --text: #28323f; --muted: #626a77; --line: #e5ded0; --sheet: #fff; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.7 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    main { max-width: 50rem; margin: 0 auto; padding: 3rem 1.5rem 4rem; }
+    h1, h2 { color: var(--ink); line-height: 1.3; }
+    h2 { margin-top: 2.2rem; padding-top: 1.4rem; border-top: 1px solid var(--line); }
+    pre { background: var(--sheet); border: 1px solid var(--line); border-radius: 6px; padding: 1rem; overflow-x: auto; font-size: .9rem; }
+    a { color: var(--ink); text-decoration: underline; text-underline-offset: .22em; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .94rem; }
+    th, td { text-align: left; padding: .55rem .65rem; border-bottom: 1px solid var(--line); }
+    th { color: var(--ink); }
+  </style>
+</head>
+<body>
+  <main>
+    <p><a href="https://dalangdalang934.github.io/">← All HoldWins Open-Source Libraries</a></p>
+    <h1>crypto-fx-converter</h1>
+    <p>Zero-dependency <strong>Python (Decimal)</strong>, <strong>Go</strong>, and <strong>JavaScript (ESM)</strong> toolkit for multi-fiat cryptocurrency valuation (<code>USD</code>, <code>EUR</code>, <code>GBP</code>, <code>CNY</code>, <code>CAD</code>, <code>AUD</code>), P2P stablecoin FX spread analysis, and multi-chain USDT withdrawal fee basis points.</p>
+
+    <ul>
+      <li><strong>Live Web Converter (English)</strong>: <a href="https://holdwins.com/en/crypto-price/">BTC / USD, EUR &amp; GBP Converter</a> · <a href="https://holdwins.com/en/crypto-price/usdt/">USDT Converter</a> · <a href="https://holdwins.com/en/crypto-price/eth/">ETH</a> · <a href="https://holdwins.com/en/crypto-price/sol/">SOL</a> · <a href="https://holdwins.com/en/crypto-price/bnb/">BNB</a> · <a href="https://holdwins.com/en/crypto-price/xrp/">XRP</a></li>
+      <li><strong>中文实时币价与汇率工具</strong>: <a href="https://holdwins.com/crypto-price/">比特币与主流币实时价格换算</a> · <a href="https://holdwins.com/crypto-price/usdt/">USDT 兑人民币汇率换算</a> · <a href="https://holdwins.com/crypto-price/trx/">TRX 波场币换算</a></li>
+      <li><strong>Registries</strong>: <a href="https://pypi.org/project/crypto-fx-converter/">PyPI</a> · <a href="https://pkg.go.dev/github.com/dalangdalang934/crypto-fx-converter">pkg.go.dev</a> · <a href="https://github.com/dalangdalang934/crypto-fx-converter">GitHub</a></li>
+    </ul>
+
+    <h2>Reference USDT Network Withdrawal Fee Basis Points (on 500 USDT)</h2>
+    <table>
+      <thead><tr><th>Network</th><th>Typical Fee (USDT)</th><th>Cost on 500 USDT</th><th>Reference Guide</th></tr></thead>
+      <tbody>
+        <tr><td>opBNB / BEP20</td><td>0.00 – 0.01</td><td>0.0 – 0.2 bps</td><td><a href="https://holdwins.com/en/guides/binance-usdt-network-fee-guide/">Network Fee Matrix (EN)</a></td></tr>
+        <tr><td>Polygon / Arbitrum / Optimism</td><td>0.035 – 0.10</td><td>0.7 – 2.0 bps</td><td><a href="https://holdwins.com/guides/binance-usdt-network-fee-guide/">币安 USDT 提现网络费对比</a></td></tr>
+        <tr><td>ERC20 (Ethereum)</td><td>0.60</td><td>12.0 bps</td><td><a href="https://holdwins.com/guides/trc20-vs-erc20/">TRC20 vs ERC20 选链指南</a></td></tr>
+        <tr><td>TRC20 (Tron)</td><td>2.00</td><td>40.0 bps</td><td><a href="https://holdwins.com/en/guides/usdt-sent-wrong-network-binance/">Wrong-Network Recovery</a></td></tr>
+      </tbody>
+    </table>
+
+    <h2>Quick Start</h2>
+    <pre><code>pip install crypto-fx-converter
+go get github.com/dalangdalang934/crypto-fx-converter@latest</code></pre>
+  </main>
+</body>
+</html>

@@ -1,0 +1,48 @@
+[project]
+name = "crypto-fx-converter"
+version = "1.0.0"
+description = "Zero-dependency Decimal calculator for crypto-to-fiat (USD/EUR/GBP/CNY) conversion, P2P USDT FX spread analysis, and multi-chain withdrawal fee basis points."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+  { name = "HoldWins", email = "ops@holdwins.com" }
+]
+keywords = [
+  "crypto-converter",
+  "usdt-rate",
+  "btc-to-usd",
+  "btc-to-eur",
+  "fx-spread",
+  "p2p-spread",
+  "stablecoin",
+  "withdrawal-fees"
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Financial and Insurance Industry",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Topic :: Office/Business :: Financial :: Investment",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+  "Typing :: Typed"
+]
+
+[project.scripts]
+crypto-fx = "crypto_fx_converter.cli:main"
+
+[project.urls]
+Homepage = "https://holdwins.com/en/crypto-price/"
+"BTC & Crypto Converter (EN)" = "https://holdwins.com/en/crypto-price/"
+"USDT Fiat Converter (EN)" = "https://holdwins.com/en/crypto-price/usdt/"
+"比特币与主流币汇率换算 (中文)" = "https://holdwins.com/crypto-price/"
+"USDT 人民币汇率换算 (中文)" = "https://holdwins.com/crypto-price/usdt/"
+"USDT Network Fee Comparison" = "https://holdwins.com/en/guides/binance-usdt-network-fee-guide/"
+Documentation = "https://dalangdalang934.github.io/crypto-fx-converter/"
+Repository = "https://github.com/dalangdalang934/crypto-fx-converter"
+
+[build-system]
+requires = ["uv_build>=0.9.0,<0.12.0"]
+build-backend = "uv_build"

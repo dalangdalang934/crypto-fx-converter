@@ -1,0 +1,101 @@
+# crypto-fx-converter
+
+Zero-dependency **Python (`decimal.Decimal`)**, **Go (`cryptofx`)**, and **JavaScript (ESM)** library + CLI for **crypto-to-multi-fiat (`USD`, `EUR`, `GBP`, `CNY`, `CAD`, `AUD`, `JPY`) conversion**, **OTC / P2P USDT spread calculation**, and **multi-chain USDT withdrawal fee basis-point comparison**.
+
+### Live Interactive Converters & References
+- **BTC, ETH, SOL, BNB, XRP, DOGE & TRX Live Converter (EN)**: [https://holdwins.com/en/crypto-price/](https://holdwins.com/en/crypto-price/)
+- **USDT to EUR, GBP & Fiat Converter (EN)**: [https://holdwins.com/en/crypto-price/usdt/](https://holdwins.com/en/crypto-price/usdt/)
+- **ETH to USD, EUR & GBP Live Price**: [https://holdwins.com/en/crypto-price/eth/](https://holdwins.com/en/crypto-price/eth/)
+- **比特币与主流币兑美元 / 人民币实时换算（中文）**: [https://holdwins.com/crypto-price/](https://holdwins.com/crypto-price/)
+- **USDT 兑人民币实时汇率换算（中文）**: [https://holdwins.com/crypto-price/usdt/](https://holdwins.com/crypto-price/usdt/)
+- **USDT Multi-Chain Withdrawal Fee Matrix**: [English Guide](https://holdwins.com/en/guides/binance-usdt-network-fee-guide/) · [中文对比指南](https://holdwins.com/guides/binance-usdt-network-fee-guide/)
+
+---
+
+## Installation & Usage
+
+### 1. Python (`pypi.org`)
+
+```bash
+pip install crypto-fx-converter
+```
+
+```python
+from crypto_fx_converter import (
+    convert_crypto_fiat,
+    analyze_p2p_spread,
+    compare_usdt_network_fees,
+)
+
+# 1) Convert 0.25 BTC at $96,400 into EUR (including 0.10% spot fee & 20% permanent rebate)
+quote = convert_crypto_fiat(
+    quantity="0.25",
+    usd_price="96400",
+    fiat_code="EUR",
+    fx_rate_per_usd="0.9350",
+    trading_fee_rate="0.001",
+    rebate_rate="0.20",
+    symbol="BTC",
+)
+print(f"{quote.usd_value} USD -> {quote.fiat_value} EUR (net {quote.net_fiat_after_fee} EUR)")
+
+# 2) Measure P2P USDT quote spread vs. mid-market USD/CNY (e.g. 7.31 vs 7.245)
+spread = analyze_p2p_spread(mid_fx_rate="7.2450", p2p_quote_rate="7.3100", fiat_code="CNY")
+print(f"P2P Spread: +{spread.spread_pct}% ({spread.spread_bps} bps)")
+
+# 3) Compare multi-chain withdrawal fees on a 500 USDT transfer
+for row in compare_usdt_network_fees("500"):
+    print(f"{row.network:10s} fee={row.fee_usdt} USDT ({row.cost_bps} bps)")
+```
+
+CLI (`crypto-fx`):
+```bash
+crypto-fx --symbol BTC --qty 0.5 --usd 96400 --fiat EUR --transfer-usdt 500
+```
+
+### 2. Go (`pkg.go.dev`)
+
+```bash
+go get github.com/dalangdalang934/crypto-fx-converter@latest
+```
+
+```go
+package main
+
+import (
+	"fmt"
+	cryptofx "github.com/dalangdalang934/crypto-fx-converter"
+)
+
+func main() {
+	q, _ := cryptofx.ConvertCryptoFiat("BTC", 0.5, 96400, "EUR", 0.935, 0.001, 0.20)
+	fmt.Printf("USD: %.2f | EUR: %.2f (net %.2f)\n", q.USDValue, q.FiatValue, q.NetFiatAfterFee)
+}
+```
+
+### 3. JavaScript (ESM)
+
+```js
+import { convertCryptoFiat, analyzeP2PSpread, compareUsdtNetworkFees } from './src/index.mjs';
+
+console.log(convertCryptoFiat({ symbol: 'ETH', quantity: 2, usdPrice: 3650, fiatCode: 'GBP' }));
+console.log(analyzeP2PSpread(7.245, 7.31, 'CNY'));
+console.log(compareUsdtNetworkFees(250));
+```
+
+---
+
+## Why P2P USDT Quotes Differ from Mid-Market FX
+
+Bank and interbank FX feeds quote `USD/CNY` or `USD/EUR` on wire settlement, whereas peer-to-peer (`P2P` / `C2C`) stablecoin desks price local fiat liquidity, T+1 withdrawal protections, and payment-rail friction:
+
+```text
+P2P Spread (%) = (Quote_P2P − FX_Mid) / FX_Mid × 100%
+Net Effective Spot Fee = Base_Fee × (1 − BNB_Discount) × (1 − Referral_Rebate)
+```
+
+With a standard `0.10%` spot fee, stacking a `25%` BNB deduction and a `20%` permanent referral rebate reduces effective spot execution cost to **`0.06%` (`6 bps`)**—often smaller than a single basis-point swing in the P2P FX spread. See the full [Binance Fee & Rebate Breakdown](https://holdwins.com/en/guides/binance-fee-guide/) ([中文手续费说明](https://holdwins.com/guides/binance-fee-guide/)) and [TRC20 vs ERC20 vs BEP20 Comparison](https://holdwins.com/guides/trc20-vs-erc20/).
+
+## License
+
+MIT © [HoldWins](https://holdwins.com/)

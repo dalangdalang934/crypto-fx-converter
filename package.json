@@ -1,0 +1,25 @@
+{
+  "name": "crypto-fx-converter",
+  "version": "1.0.0",
+  "description": "Zero-dependency crypto-to-fiat (USD, EUR, GBP, CNY) converter, P2P USDT FX spread calculator, and multi-chain withdrawal fee basis-point analyzer.",
+  "type": "module",
+  "main": "./src/index.mjs",
+  "exports": {
+    ".": "./src/index.mjs"
+  },
+  "keywords": [
+    "crypto-converter",
+    "btc-to-usd",
+    "usdt-fiat",
+    "p2p-spread",
+    "withdrawal-fee",
+    "fx-rates"
+  ],
+  "homepage": "https://holdwins.com/en/crypto-price/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dalangdalang934/crypto-fx-converter.git"
+  },
+  "author": "HoldWins <ops@holdwins.com> (https://holdwins.com)",
+  "license": "MIT"
+}
