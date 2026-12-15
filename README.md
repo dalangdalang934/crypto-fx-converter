@@ -3,6 +3,9 @@
 Zero-dependency **Python (`decimal.Decimal`)**, **Go (`cryptofx`)**, and **JavaScript (ESM)** library + CLI for **crypto-to-multi-fiat (`USD`, `EUR`, `GBP`, `CNY`, `CAD`, `AUD`, `JPY`) conversion**, **OTC / P2P USDT spread calculation**, and **multi-chain USDT withdrawal fee basis-point comparison**.
 
 ### Live Interactive Converters & References
+- **World 26-Currency Live Bidirectional FX Converter**: [English `/en/fx/`](https://holdwins.com/en/fx/) · [简体中文 `/fx/`](https://holdwins.com/fx/) · [繁體中文 `/zh-tw/fx/`](https://holdwins.com/zh-tw/fx/) ([USD/CNY](https://holdwins.com/fx/usd-cny/) · [HKD/CNY](https://holdwins.com/fx/hkd-cny/) · [EUR/USD](https://holdwins.com/en/fx/eur-usd/) · [USD/TWD](https://holdwins.com/zh-tw/fx/usd-twd/) · [JPY/TWD](https://holdwins.com/zh-tw/fx/jpy-twd/))
+- **Live Spot Gold & Silver Per-Gram / Per-Tael / Per-Ounce Calculators**: [今日金价（人民币/克）](https://holdwins.com/crypto-price/xau/) · [Gold Price Today (XAU/USD)](https://holdwins.com/en/crypto-price/xau/) · [今日黃金價格（每台錢/公克）](https://holdwins.com/zh-tw/crypto-price/xau/) · [白银价格 XAG](https://holdwins.com/crypto-price/xag/)
+- **US Stock Market Hours Bell Countdown & Compound Interest / DCA Calculators**: [US Market Hours](https://holdwins.com/en/us-market-hours/) · [美股开盘时间](https://holdwins.com/us-market-hours/) · [Compound Interest & DCA Calculator](https://holdwins.com/en/compound-interest-calculator/) · [复利定投计算器](https://holdwins.com/compound-interest-calculator/)
 - **BTC, ETH, SOL, BNB, XRP, DOGE & TRX Live Converter (EN)**: [https://holdwins.com/en/crypto-price/](https://holdwins.com/en/crypto-price/)
 - **USDT to EUR, GBP & Fiat Converter (EN)**: [https://holdwins.com/en/crypto-price/usdt/](https://holdwins.com/en/crypto-price/usdt/)
 - **ETH to USD, EUR & GBP Live Price**: [https://holdwins.com/en/crypto-price/eth/](https://holdwins.com/en/crypto-price/eth/)
