@@ -1,0 +1,45 @@
+{
+  "title": "crypto-fx-converter v1.0.1: Multi-Fiat Crypto Valuation, P2P USDT Spread & Cross-Border Card FX Basis-Point Engine",
+  "upload_type": "software",
+  "description": "<p>Zero-dependency Python, Go, and JavaScript library for multi-fiat cryptocurrency conversion across 28+ world currencies (USD, EUR, JPY, KRW, VND, RUB, KZT, IDR, AED, SAR, EGP, BRL, TRY, TWD, HKD, CNY), P2P USDT quote premium decomposition in basis points, and multi-chain stablecoin withdrawal fee comparison.</p><p><strong>Live Bidirectional Web Converters:</strong></p><ul><li><a href=\"https://holdwins.com/en/crypto-price/\">Live Bitcoin &amp; 300+ Crypto Multi-Fiat Converter (EN)</a> · <a href=\"https://holdwins.com/en/fx/\">World Currency Converter</a></li><li><a href=\"https://holdwins.com/zh-tw/crypto-price/usdt/\">USDT 台幣 (TWD) 與港幣 (HKD) 即時匯率換算</a> · <a href=\"https://holdwins.com/crypto-price/usdt/\">USDT 人民币汇率换算</a></li><li><a href=\"https://holdwins.com/ja/crypto-price/usdt/\">1 USDT 日本円 (JPY) リアルタイム換算</a> · <a href=\"https://holdwins.com/ko/crypto-price/usdt/\">테더 (USDT) 원화 환율 및 김프 계산기</a></li><li><a href=\"https://holdwins.com/vi/crypto-price/usdt/\">1 USDT bằng bao nhiêu VNĐ</a> · <a href=\"https://holdwins.com/id/crypto-price/usdt/\">1 USDT Berapa Rupiah (IDR)</a></li><li><a href=\"https://holdwins.com/ru/crypto-price/usdt/\">Курс USDT в рублях (RUB) и тенге (KZT)</a> · <a href=\"https://holdwins.com/ar/crypto-price/usdt/\">سعر USDT بالدرهم والريال والجنيه</a></li><li><a href=\"https://holdwins.com/pt/crypto-price/usdt/\">1 USDT em Reais (BRL)</a> · <a href=\"https://holdwins.com/tr/crypto-price/usdt/\">1 USDT Kaç TL (TRY)</a> · <a href=\"https://holdwins.com/es/crypto-price/usdt/\">Calculadora USDT EUR/ARS/MXN</a></li><li><a href=\"https://holdwins.com/en/u-card-calculator/\">USDT &amp; Crypto Card FX Spread Calculator</a></li></ul>",
+  "creators": [
+    {
+      "name": "HoldWins Quant Engineering"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "cryptocurrency",
+    "foreign exchange",
+    "USDT",
+    "stablecoin",
+    "P2P spread",
+    "bitcoin price"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://holdwins.com/en/crypto-price/",
+      "relation": "isSupplementTo"
+    },
+    {
+      "identifier": "https://holdwins.com/zh-tw/crypto-price/usdt/",
+      "relation": "isSupplementTo"
+    },
+    {
+      "identifier": "https://holdwins.com/ko/crypto-price/usdt/",
+      "relation": "isSupplementTo"
+    },
+    {
+      "identifier": "https://holdwins.com/vi/crypto-price/usdt/",
+      "relation": "isSupplementTo"
+    },
+    {
+      "identifier": "https://holdwins.com/ru/crypto-price/usdt/",
+      "relation": "isSupplementTo"
+    },
+    {
+      "identifier": "https://holdwins.com/en/u-card-calculator/",
+      "relation": "isSupplementTo"
+    }
+  ]
+}
