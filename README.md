@@ -12,11 +12,17 @@ Zero-dependency **Python (`decimal.Decimal`)**, **Go (`cryptofx`)**, and **JavaS
 - **ETH to USD, EUR & GBP Live Price**: [https://holdwins.com/en/crypto-price/eth/](https://holdwins.com/en/crypto-price/eth/)
 - **比特币与主流币兑美元 / 人民币实时换算（中文）**: [https://holdwins.com/crypto-price/](https://holdwins.com/crypto-price/)
 - **USDT 兑人民币实时汇率换算（中文）**: [https://holdwins.com/crypto-price/usdt/](https://holdwins.com/crypto-price/usdt/)
+- **Local-Fiat Live `USDT` & `BTC` Converters (`JPY` / `EUR-ARS-MXN` / `BRL` / `TRY`)**: [USDT 日本円 (`/ja/`)](https://holdwins.com/ja/crypto-price/usdt/) · [USDT a Euros / ARS / MXN (`/es/`)](https://holdwins.com/es/crypto-price/usdt/) · [1 USDT em Reais (`/pt/`)](https://holdwins.com/pt/crypto-price/usdt/) · [1 USDT Kaç TL (`/tr/`)](https://holdwins.com/tr/crypto-price/usdt/) · [USDT 台幣／港幣 (`/zh-tw/`)](https://holdwins.com/zh-tw/crypto-price/usdt/)
+- **Crypto Card FX Spread & Local WebCrypto 2FA Tools**: [USDT Card Fee & FX Loss Calculator](https://holdwins.com/en/u-card-calculator/) · [U卡损耗计算器](https://holdwins.com/u-card-calculator/) · [Local WebCrypto 2FA / TOTP Generator](https://holdwins.com/en/2fa/)
 - **USDT Multi-Chain Withdrawal Fee Matrix**: [English Guide](https://holdwins.com/en/guides/binance-usdt-network-fee-guide/) · [中文对比指南](https://holdwins.com/guides/binance-usdt-network-fee-guide/)
 
 ---
 
 ## Installation & Usage
+
+```bash
+npm install crypto-fx-converter
+```
 
 ### 1. Python (`pypi.org`)
 
