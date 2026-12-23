@@ -1,12 +1,30 @@
 // Package cryptofx provides zero-dependency crypto-to-fiat conversion,
-// OTC/P2P USDT spread calculation, and multi-chain stablecoin withdrawal fee
-// basis-point comparison.
+// OTC/P2P USDT spread calculation, overseas card / crypto-card FX markup
+// decomposition, and multi-chain stablecoin withdrawal fee basis-point comparison.
 //
-// Live interactive converters & fee references:
-//   - https://holdwins.com/en/crypto-price/ (BTC, ETH, SOL, XRP & Crypto Converter)
+// Live interactive converters, 12-locale USDT on-ramp guides & card FX tools:
+//   - https://holdwins.com/crypto-price/usdt/ (1 USDT 等于多少人民币换算器)
+//   - https://holdwins.com/zh-tw/crypto-price/usdt/ (USDT 換台幣／港幣即時計算機)
 //   - https://holdwins.com/en/crypto-price/usdt/ (USDT to EUR, GBP & Fiat Converter)
-//   - https://holdwins.com/crypto-price/ (比特币与主流币实时汇率换算)
-//   - https://holdwins.com/crypto-price/usdt/ (USDT 人民币实时汇率换算)
+//   - https://holdwins.com/crypto-price/usdc/ (1 USDC 等于多少人民币换算器)
+//   - https://holdwins.com/zh-tw/crypto-price/usdc/ (1 USDC 換多少台幣計算機)
+//   - https://holdwins.com/crypto-price/trx/ (1 TRX 等于多少人民币换算器)
+//   - https://holdwins.com/zh-tw/crypto-price/trx/ (1 TRX 換多少台幣計算機)
+//   - https://holdwins.com/u-card-calculator/ (U卡综合损耗与刷卡汇损计算器)
+//   - https://holdwins.com/zh-tw/u-card-calculator/ (U卡刷卡損耗與匯損計算機)
+//   - https://holdwins.com/en/u-card-calculator/ (Crypto Card Fee & FX Spread Calculator)
+//   - https://holdwins.com/en/guides/where-to-buy-usdt/ (Where to Buy USDT With Lowest Fees)
+//   - https://holdwins.com/zh-tw/guides/how-to-buy-usdt/ (台灣台幣＆香港港幣買 USDT 最低手續費教學)
+//   - https://holdwins.com/guides/where-to-buy-usdt/ (USDT 在哪里买与防冻卡核对步骤)
+//   - https://holdwins.com/ja/guides/how-to-buy-usdt/ (USDTの買い方・送金手数料比較)
+//   - https://holdwins.com/ko/guides/how-to-buy-usdt/ (USDT 테더 사는법 최저 수수료 가이드)
+//   - https://holdwins.com/vi/guides/how-to-buy-usdt/ (Cách mua USDT P2P phí thấp)
+//   - https://holdwins.com/es/guides/how-to-buy-usdt/ (Cómo comprar USDT con menor comisión)
+//   - https://holdwins.com/pt/guides/how-to-buy-usdt/ (Como comprar USDT via Pix com menor taxa)
+//   - https://holdwins.com/tr/guides/how-to-buy-usdt/ (En düşük komisyonla USDT nasıl alınır)
+//   - https://holdwins.com/ru/guides/how-to-buy-usdt/ (Как купить USDT с минимальной комиссией)
+//   - https://holdwins.com/id/guides/how-to-buy-usdt/ (Cara beli USDT biaya termurah)
+//   - https://holdwins.com/ar/guides/how-to-buy-usdt/ (كيفية شراء USDT بأقل رسوم)
 //   - https://holdwins.com/en/guides/binance-usdt-network-fee-guide/
 package cryptofx
 
@@ -148,4 +166,38 @@ func CompareUSDTNetworkFees(transferUSDT float64, customFees map[string]float64)
 		return rows[i].FeeUSDT < rows[j].FeeUSDT
 	})
 	return rows, nil
+}
+
+
+// CardFXQuote breaks down hidden FX spread and processing fees on crypto/fiat card spending.
+type CardFXQuote struct {
+	SpendFiat       float64
+	MidFXPerUSD     float64
+	CardFXPerUSD    float64
+	ChannelFeePct   float64
+	EffectiveUSD    float64
+	IdealUSD        float64
+	HiddenLossUSD   float64
+	AllInLossBps    float64
+}
+
+// AnalyzeCardFXSpread computes the total basis-point drag of card FX markup plus channel fees.
+func AnalyzeCardFXSpread(spendFiat, midFXPerUSD, cardFXPerUSD, channelFeePct float64) (CardFXQuote, error) {
+	if spendFiat <= 0 || midFXPerUSD <= 0 || cardFXPerUSD <= 0 || channelFeePct < 0 {
+		return CardFXQuote{}, errors.New("positive spendFiat, midFXPerUSD, and cardFXPerUSD required")
+	}
+	idealUSD := spendFiat / midFXPerUSD
+	chargedUSD := (spendFiat / cardFXPerUSD) * (1.0 + channelFeePct/100.0)
+	lossUSD := chargedUSD - idealUSD
+	bps := (lossUSD / idealUSD) * 10000.0
+	return CardFXQuote{
+		SpendFiat:     round2(spendFiat),
+		MidFXPerUSD:   midFXPerUSD,
+		CardFXPerUSD:  cardFXPerUSD,
+		ChannelFeePct: channelFeePct,
+		EffectiveUSD:  round2(chargedUSD),
+		IdealUSD:      round2(idealUSD),
+		HiddenLossUSD: round2(lossUSD),
+		AllInLossBps:  math.Round(bps*10) / 10,
+	}, nil
 }
