@@ -104,7 +104,7 @@ P2P Spread (%) = (Quote_P2P − FX_Mid) / FX_Mid × 100%
 Net Effective Spot Fee = Base_Fee × (1 − BNB_Discount) × (1 − Referral_Rebate)
 ```
 
-With a standard `0.10%` spot fee, stacking a `25%` BNB deduction and a `20%` permanent referral rebate reduces effective spot execution cost to **`0.06%` (`6 bps`)**—often smaller than a single basis-point swing in the P2P FX spread. See the full [Binance Fee & Rebate Breakdown](https://holdwins.com/en/guides/binance-fee-guide/) ([中文手续费说明](https://holdwins.com/guides/binance-fee-guide/)) and [TRC20 vs ERC20 vs BEP20 Comparison](https://holdwins.com/guides/trc20-vs-erc20/).
+With a standard `0.10%` spot fee, stacking a `25%` BNB deduction and a `20%` permanent referral rebate reduces effective spot execution cost to **`0.06%` (`6 bps`)**—often smaller than a single basis-point swing in the P2P FX spread. See the full [Binance Fee & Rebate Breakdown](https://holdwins.com/en/guides/binance-fee-guide/) ([中文手续费说明](https://holdwins.com/guides/binance-fee-guide/)), [12-Language Buy-USDT On-Ramp Matrix](https://cex-fee-audit.pages.dev/p2p-usdt-fiat-onramp-spread-matrix/), [Taiwan/HK USDT Rail Cost Solver](https://tw-usdt-rails.pages.dev/), and [TRC20 vs ERC20 vs BEP20 Comparison](https://holdwins.com/guides/trc20-vs-erc20/).
 
 ## License
 
