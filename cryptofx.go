@@ -3,6 +3,12 @@
 // decomposition, and multi-chain stablecoin withdrawal fee basis-point comparison.
 //
 // Live interactive converters, 12-locale USDT on-ramp guides & card FX tools:
+//   - https://holdwins.com/crypto-price/ (比特币价格：1 BTC 到 USD 美元与人民币实时换算器)
+//   - https://holdwins.com/crypto-price/eth/ (以太坊价格：1 ETH 到 USD 美元与人民币实时换算器)
+//   - https://holdwins.com/en/crypto-price/ (1 BTC to USD, EUR & GBP Live Bitcoin Calculator)
+//   - https://holdwins.com/en/crypto-price/eth/ (1 ETH to USD, EUR & GBP Live Ethereum Calculator)
+//   - https://holdwins.com/zh-tw/crypto-price/ (比特幣價格與台幣／港幣即時換算器)
+//   - https://holdwins.com/zh-tw/crypto-price/eth/ (1 ETH 換多少台幣即時換算機)
 //   - https://holdwins.com/crypto-price/usdt/ (1 USDT 等于多少人民币换算器)
 //   - https://holdwins.com/zh-tw/crypto-price/usdt/ (USDT 換台幣／港幣即時計算機)
 //   - https://holdwins.com/en/crypto-price/usdt/ (USDT to EUR, GBP & Fiat Converter)
